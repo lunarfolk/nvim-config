@@ -1,3 +1,7 @@
+vim.filetype.add({
+    pattern = { [".*%.py%.mako"] = "pymako" },
+})
+
 local default_group = vim.api.nvim_create_augroup("lunarfolk_default_group", { clear = true })
 
 local function update_signcolumn(buf, detached_client_id)
