@@ -8,6 +8,22 @@ return {
         "neovim/nvim-lspconfig",
         version = "v2.12.0",
         config = function()
+            -- buf_ls accepts buf-config, but Neovim detects these files as YAML.
+            vim.filetype.add({
+                filename = {
+                    ["buf.yaml"] = "buf-config",
+                    ["buf.gen.yaml"] = "buf-config",
+                    ["buf.policy.yaml"] = "buf-config",
+                    ["buf.lock"] = "buf-config",
+                },
+            })
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = "buf-config",
+                callback = function(event)
+                    vim.bo[event.buf].syntax = "yaml"
+                end,
+            })
+
             vim.lsp.config("gopls", {
                 settings = {
                     gopls = {
@@ -40,6 +56,7 @@ return {
             vim.lsp.enable("lua_ls")
             vim.lsp.enable("rust_analyzer")
             vim.lsp.enable("gopls")
+            vim.lsp.enable("buf_ls")
             vim.lsp.enable("bashls")
             vim.lsp.enable("vtsls")
             vim.lsp.enable("cue")
