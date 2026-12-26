@@ -78,7 +78,7 @@ jobs:
             nvim-${{ runner.os }}-${{ matrix.channel }}-
 
       - name: Install Neovim
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1
         with:
           neovim: true
           version: ${{ matrix.channel }}
@@ -107,7 +107,7 @@ jobs:
           version: 1.7.12
 
       - name: Audit GitHub Actions
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
           annotations: true
